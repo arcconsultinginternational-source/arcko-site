@@ -87,6 +87,20 @@
 .ap-more ul{padding-left:21px;margin:8px 0 0}
 @media(max-width:740px){.ap-cards,.ap-more{grid-template-columns:1fr}}
 </style>
+<style id="arcko-why-style">
+.arcko-why{text-align:center}
+.arcko-why>p:not(.eyebrow){max-width:670px;margin:0 auto 32px}
+.arcko-why-icons{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.arcko-why-icons summary{cursor:pointer;list-style:none;padding:10px}
+.arcko-why-icons summary::-webkit-details-marker{display:none}
+.arcko-why-icons summary:focus-visible{outline:3px solid #3477be;border-radius:15px}
+.arcko-why-icons svg{width:104px;display:block;margin:0 auto 16px}
+.arcko-why-icons strong{display:block;font:400 1.7rem/1.15 var(--heading,Jua),Arial,sans-serif}
+.arcko-why-icons span{display:block;margin:8px 0}
+.arcko-why-icons small{color:#285c90;text-decoration:underline}
+.arcko-why-icons details p{padding:15px;background:#f2f8ea;border-radius:15px}
+@media(max-width:680px){.arcko-why-icons{grid-template-columns:1fr}}
+</style>
 </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -271,34 +285,25 @@
         ><span>Caring.</span
         ><span class="ribbon-symbol" aria-hidden="true">✳</span>
       </div>
-      <section id="about" class="about wrap section">
-        <div>
-          <p class="eyebrow">OUR WHY</p>
-          <h2>
-            Growing their curiosity.<br /><span class="blue"
-              >Together with you.</span
-            >
-          </h2>
-        </div>
-        <div class="about-copy">
-          <p class="large-copy">
-            You nurture their potential.<br />We give it room to grow.
-          </p>
-          <p>
-            Every child brings their own questions, interests and way of seeing
-            the world. Arcko builds on that curiosity with space to explore,
-            make thoughtful choices and bring ideas to life.
-          </p>
-          <p>
-            Alongside the encouragement children receive at home and at school,
-            our creative and design classes offer hands-on opportunities to
-            understand others, try new approaches and grow in confidence.
-          </p>
-          <a class="text-link" href="#learning-journey"
-            >See how their learning grows <span aria-hidden="true">↗</span></a
-          >
-        </div>
-      </section>
+      <section id="about" class="wrap section arcko-why">
+  <p class="eyebrow">WHY ARCKO?</p>
+  <h2>Growing up creative in a world of AI</h2>
+  <p>As technology changes, children need space to think for themselves, make things they care about, and understand how they feel.</p>
+  <div class="arcko-why-icons">
+    <details><summary>
+      <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" fill="#dceefe"/><path d="M16 19h48v33H38L24 64V52h-8z" fill="white" stroke="#3477be" stroke-width="3"/><text x="40" y="45" text-anchor="middle" font-size="28" fill="#3477be">?</text></svg>
+      <strong>1. Thinking tools</strong><span>Ask good questions. Decide what to try next.</span><small>Classroom example</small>
+    </summary><p>Before building a toy, a child asks who will play with it and sketches two ways it might work.</p></details>
+    <details><summary>
+      <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" fill="#e6f2cd"/><g fill="white" stroke="#538216" stroke-width="3" stroke-linejoin="round"><path d="m17 29 23-13 23 13v25L40 67 17 54z"/><path d="m17 29 23 13 23-13M40 42v25" fill="none"/></g></svg>
+      <strong>2. Tech as a skill</strong><span>Use technology to make an idea you can hold.</span><small>Classroom example</small>
+    </summary><p>A child models a keychain on screen, prints it, and checks whether the loop fits their keys.</p></details>
+    <details><summary>
+      <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" fill="#dceefe"/><g stroke="#3477be" stroke-width="3" stroke-linecap="round"><path fill="white" d="M40 63C-8 32 24 8 40 28 56 8 88 32 40 63Z"/><path fill="none" d="M30 36v3m20-3v3m-17 6q7 8 14 0"/></g></svg>
+      <strong>3. Wellness</strong><span>Notice feelings and find ways to express them.</span><small>Classroom example</small>
+    </summary><p>A child chooses a colour and a movement to show how excitement feels, then listens to a friend’s idea.</p></details>
+  </div>
+</section>
       <section id="programmes" class="wrap section ap-programme">
 <h2>Our Programme</h2>
 <p>A creative and design studio for ages 4–14. Start with what your child loves to do.</p>
