@@ -68,6 +68,25 @@
     <meta name="twitter:image" content="https://www.arckocreative.com/assets/images/arcko-logo-lockup.png" />
   
 <meta name="facebook-domain-verification" content="xjo83a2fn84x3up4xct4ppqsqi4dl1" />
+<style id="arcko-programme-styles">
+
+.ap-programme h2{color:#3477be}
+.ap-core{padding:clamp(18px,3vw,32px);background:var(--blue,#489cf0);border-radius:30px 30px 12px 30px}
+.ap-core .eyebrow{margin-bottom:8px}
+.ap-programme h3{margin:0 0 4px}
+.ap-cards,.ap-more{display:grid;gap:16px}
+.ap-cards{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.ap-card,.ap-more article{padding:20px;background:white;border-radius:20px}
+.ap-card h4{font:400 1.55rem/1.12 var(--heading,Jua),Arial,sans-serif;margin:8px 0}
+.ap-card p,.ap-more p{margin:8px 0}
+.ap-card summary{color:#285f94;font-weight:bold;cursor:pointer;padding:10px 0}
+.ap-card summary:focus-visible{outline:3px solid #3477be;outline-offset:2px}
+.ap-more{grid-template-columns:1fr 1fr;margin-top:18px}
+.ap-more article{border:2px solid var(--green,#80be2c)}
+.ap-more article+article{border-color:var(--blue,#489cf0)}
+.ap-more ul{padding-left:21px;margin:8px 0 0}
+@media(max-width:740px){.ap-cards,.ap-more{grid-template-columns:1fr}}
+</style>
 </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -95,8 +114,7 @@
       >
       <nav aria-label="Main navigation" id="nav">
         <a href="#programmes">Programmes</a
-        ><a href="#learning-journey">The Arcko journey</a
-        ><a href="#gallery">Class moments</a><a href="#partners">For partners</a
+        ><a href="#programmes">Our Programme</a><a href="#partners">For partners</a
         ><a href="/articles/">Articles</a
         ><a class="button small" href="#contact"
           >Let’s talk <span aria-hidden="true">↗</span></a
@@ -281,273 +299,33 @@
           >
         </div>
       </section>
-      <section id="programmes" class="programmes section">
-        <div class="wrap">
-          <div class="section-top">
-            <div>
-              <p class="eyebrow">MANY WAYS TO GROW</p>
-              <h2>
-                Find their next<br /><span class="blue">“I made that.”</span>
-              </h2>
-            </div>
-            <p>
-              Different interests. Growing possibilities.<br />Start with our
-              three main programmes: 3D Printing, Tech Toy Design and Digital
-              Arts.
-            </p>
-          </div>
-          <div class="filters" role="group" aria-label="Filter programmes">
-            <button class="filter active" data-filter="all" aria-pressed="true">
-              All programmes <span>06</span></button
-            ><button class="filter" data-filter="design" aria-pressed="false">
-              Design & technology</button
-            ><button class="filter" data-filter="making" aria-pressed="false">
-              Art & making</button
-            ><button class="filter" data-filter="strategy" aria-pressed="false">
-              Strategic thinking
-            </button>
-          </div>
-          <p id="filter-status" class="sr-only" aria-live="polite"></p>
-          <div class="programme-grid" id="programme-grid">
-            <article class="programme-card" data-category="design">
-              <div class="card-image">
-                <img
-                  src="assets/images/programme-3d-printing.jpg"
-                  alt="A 3D printer creating a physical object"
-                  loading="lazy"
-                  width="600"
-                  height="400"
-                /><span class="card-label">MAIN PROGRAMME</span>
-              </div>
-              <div class="card-content">
-                <h3>3D Printing</h3>
-                <p>From a spark of an idea to something you can hold.</p>
-                <button
-                  class="card-open"
-                  aria-label="Explore 3D Printing"
-                  data-programme="0"
-                >
-                  Explore programme <span aria-hidden="true">↗</span>
-                </button>
-              </div>
-            </article>
-            <article class="programme-card" data-category="design">
-              <div class="card-image">
-                <img
-                  src="assets/images/programme-tech-toy-design.jpg"
-                  alt="Children exploring electronics together"
-                  loading="lazy"
-                  width="600"
-                  height="400"
-                /><span class="card-label">MAIN PROGRAMME</span>
-              </div>
-              <div class="card-content">
-                <h3>Tech Toy Design</h3>
-                <p>Explore movement, interaction and the joy of invention.</p>
-                <button
-                  class="card-open"
-                  aria-label="Explore Tech Toy Design"
-                  data-programme="2"
-                >
-                  Explore programme <span aria-hidden="true">↗</span>
-                </button>
-              </div>
-            </article>
-            <article class="programme-card" data-category="making">
-              <div class="card-image digital-art-preview">
-                <div class="digital-preview-label">
-                  <span>DIGITAL ARTS</span
-                  ><strong>Imagine it.<br />Make it yours.</strong
-                  ><small>Drawing · Colour · Creative expression</small>
-                </div>
-                <span class="card-label">MAIN PROGRAMME</span>
-              </div>
-              <div class="card-content">
-                <h3>Digital Arts</h3>
-                <p>
-                  Explore drawing, colour and creative expression through
-                  digital tools.
-                </p>
-                <button class="card-open" data-programme="5">
-                  Explore programme <span aria-hidden="true">↗</span>
-                </button>
-              </div>
-            </article>
-            <article class="programme-card" data-category="design">
-              <div class="card-image">
-                <img
-                  src="assets/images/programme-product-design.jpg"
-                  alt="Children exploring a cardboard creation"
-                  loading="lazy"
-                  width="600"
-                  height="400"
-                /><span class="card-label">DESIGN & TECHNOLOGY</span>
-              </div>
-              <div class="card-content">
-                <h3>Product Design</h3>
-                <p>
-                  Reimagine everyday things with people and purpose in mind.
-                </p>
-                <button
-                  class="card-open"
-                  aria-label="Explore Product Design"
-                  data-programme="1"
-                >
-                  Explore programme <span aria-hidden="true">↗</span>
-                </button>
-              </div>
-            </article>
-            <article class="programme-card" data-category="strategy">
-              <div class="card-image">
-                <img
-                  src="assets/images/programme-chess.jpg"
-                  alt="A child considering a move on a chessboard"
-                  loading="lazy"
-                  width="600"
-                  height="400"
-                /><span class="card-label">STRATEGIC THINKING</span>
-              </div>
-              <div class="card-content">
-                <h3>Chess</h3>
-                <p>Think ahead. See another perspective. Make your move.</p>
-                <button
-                  class="card-open"
-                  aria-label="Explore Chess"
-                  data-programme="3"
-                >
-                  Explore programme <span aria-hidden="true">↗</span>
-                </button>
-              </div>
-            </article>
-            <article class="programme-card" data-category="making">
-              <div class="card-image">
-                <img
-                  src="assets/images/programme-craft-club.jpg"
-                  alt="Children making colourful crafts"
-                  loading="lazy"
-                  width="600"
-                  height="400"
-                /><span class="card-label">ART & MAKING</span>
-              </div>
-              <div class="card-content">
-                <h3>Craft Club</h3>
-                <p>
-                  Curious hands. Everyday materials. Unexpected possibilities.
-                </p>
-                <button
-                  class="card-open"
-                  aria-label="Explore Craft Club"
-                  data-programme="4"
-                >
-                  Explore programme <span aria-hidden="true">↗</span>
-                </button>
-              </div>
-            </article>
-          </div>
-          <p class="programme-foot">
-            Wondering where to start?
-            <a href="#contact">Let’s find the right fit for your child ↗</a>
-          </p>
-        </div>
-      </section>
-      <section id="learning-journey" class="learning-path section">
-        <div class="wrap">
-          <div class="section-top">
-            <div>
-              <p class="eyebrow">A JOURNEY WITH ARCKO</p>
-              <h2>
-                A place to start.<br /><span class="blue">A path to grow.</span>
-              </h2>
-            </div>
-            <p>
-              Follow their learning across three stages. Each builds on the
-              last, from discovering materials to creating with a purpose.
-              Select an age group to explore.
-            </p>
-          </div>
-          <div class="curriculum-browser">
-            <div class="stage-tabs" aria-label="Learning stages">
-              <div id="stage-tab-1" class="stage-tab stage-overview">
-                <span class="stage-tab-number">01</span
-                ><span><b>Explore</b><small>Ages 4–7</small></span
-                ><span class="stage-arrow" aria-hidden="true">→</span>
-              </div>
-              <div id="stage-tab-2" class="stage-tab stage-overview">
-                <span class="stage-tab-number">02</span
-                ><span><b>Design</b><small>Ages 7–10</small></span
-                ><span class="stage-arrow" aria-hidden="true">→</span>
-              </div>
-              <div id="stage-tab-3" class="stage-tab stage-overview">
-                <span class="stage-tab-number">03</span
-                ><span><b>Innovate</b><small>Ages 10–14</small></span>
-              </div>
-            </div>
-            <div class="stage-panels"></div>
-          </div>
-          <p class="path-note">
-            Age bands guide the journey. We help you find a starting point that
-            fits your child’s readiness and interests; programme availability
-            varies by age.
-          </p>
-          <div class="course-story">
-            <div>
-              <p class="eyebrow">LONG-TERM LEARNING · INDIVIDUAL PROJECTS</p>
-              <h3>Their own projects.<br />A journey that keeps growing.</h3>
-              <p>
-                Each child develops their own projects over time, building on
-                their interests as they explore, create, test and improve.
-                Long-term courses give ideas room to develop and children time
-                to grow in confidence.
-              </p>
-              <a
-                class="text-link"
-                data-contact-method="email"
-                href="mailto:arckocreative@gmail.com?subject=Long-term%20course%20enquiry"
-                >Ask about the next course ↗</a
-              >
-            </div>
-            <ol>
-              <li>
-                <b>Discover a need</b
-                ><span>Notice, listen and ask thoughtful questions.</span>
-              </li>
-              <li>
-                <b>Explore & build</b
-                ><span>Compare ideas and make a first prototype.</span>
-              </li>
-              <li>
-                <b>Test & develop</b
-                ><span>Try it with the person it is for, then improve it.</span>
-              </li>
-              <li>
-                <b>Share the journey</b
-                ><span
-                  >Present the creation and explain the thinking behind
-                  it.</span
-                >
-              </li>
-            </ol>
-          </div>
-          <div class="mascot-space">
-            <img
-              src="assets/images/arcko-spark-wave.png"
-              alt="Spark, Arcko’s lightbulb mascot"
-              width="1305"
-              height="1205"
-              loading="lazy"
-            />
-            <div>
-              <p class="eyebrow">A LITTLE COMPANION FOR BIG IDEAS</p>
-              <h3>Growing alongside our creators.</h3>
-              <p>
-                Meet Spark, our curious little companion. Here to cheer on every
-                question, new idea and proud “I made that” moment.
-              </p>
-            </div>
-            <span class="concept-tag">Say hello to Spark</span>
-          </div>
-        </div>
-      </section>
+      <section id="programmes" class="wrap section ap-programme">
+<h2>Our Programme</h2>
+<p>A creative and design studio for ages 4–14. Start with what your child loves to do.</p>
+<div class="ap-core"><p class="eyebrow">OUR CORE PROGRAMME</p>
+<h3>Design &amp; Technology</h3><p>90-minute classes</p>
+<div class="ap-cards"><article class="ap-card">
+<svg aria-hidden="true" width="62" height="62" viewBox="0 0 62 62"><g stroke="#223225" stroke-width="2" stroke-linejoin="round"><path fill="#ddecaf" d="m6 18 24-13 25 13-25 14z"/><path fill="#80be2c" d="m6 18 24 14v25L6 44z"/><path fill="#bde0ff" d="m30 32 25-14v26L30 57z"/></g></svg>
+<h4>3D Printing</h4><p>Design an object on screen, then hold the printed piece in your hand.</p>
+<details><summary>See a project</summary><p><strong>A keychain of my own</strong><br>Draw its shape, add a hole for the ring, and print it. Does the ring fit where you planned?</p></details>
+</article><article class="ap-card">
+<svg aria-hidden="true" width="62" height="62" viewBox="0 0 62 62"><g stroke="#223225" stroke-width="2" stroke-linejoin="round"><path fill="#bde0ff" d="M29 41 3 12l24 7z"/><path fill="#ddecaf" d="m33 41 25-31-24 9z"/><ellipse fill="#80be2c" cx="31" cy="32" rx="6" ry="15"/><circle fill="#ffdf76" cx="31" cy="45" r="6"/></g></svg>
+<h4>Interactive Paper-Maker</h4><p>Fold, cut, and connect a circuit to bring a paper toy to life.</p>
+<details><summary>See a project</summary><p><strong>A firefly that lights up</strong><br>Make a pair of paper wings. Where should the switch go so a friend can make the firefly glow?</p></details>
+</article><article class="ap-card">
+<svg aria-hidden="true" width="62" height="62" viewBox="0 0 62 62"><g stroke="#223225" stroke-width="2" stroke-linejoin="round"><rect fill="#bde0ff" x="4" y="12" width="43" height="37" rx="6"/><path fill="none" d="M11 38q6-17 11-7t11-5"/><path fill="#ddecaf" d="m35 35 16-26 6 4-16 26-9 5z"/></g></svg>
+<h4>Digital Arts</h4><p>Draw characters on a tablet and use colour and expression to tell their stories.</p>
+<details><summary>See a project</summary><p><strong>One character, two moods</strong><br>Draw a character who has found a surprise. Change the eyebrows and mouth. How does the story change?</p></details>
+</article></div></div>
+<div class="ap-more">
+<article><h3>Wellness for Kids</h3><p>60-minute classes</p>
+<p>Give a feeling a colour, a voice, or a movement.</p>
+<ul><li>Mindfulness arts</li><li>Storytelling and movement</li></ul></article>
+<article><h3>Think &amp; Play</h3><p>60-minute classes</p>
+<p>Plan the next move, make a choice, or get messy trying something new.</p>
+<ul><li>Chess</li><li>Finance for kids</li><li>Craft club</li><li>Slime-making</li></ul></article>
+</div></section>
+      
       <section id="approach" class="approach section wrap">
         <div class="section-top">
           <div>
