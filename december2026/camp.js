@@ -32,7 +32,7 @@
   form.addEventListener('submit', event => {
     event.preventDefault();
     const s = selection();
-    const summary = `${s.date}\n9:00 AM–12:00 PM · Sathorn\nChildren: ${s.children}${s.friends ? ' (siblings / besties)' : ''}\nTotal: ${money(s.total)}${s.rate ? ` (${s.rate * 100}% offer included)` : ''}`;
+    const summary = `${s.date}\n9:00 AM–12:00 PM · Ploenchit\nChildren: ${s.children}${s.friends ? ' (siblings / besties)' : ''}\nTotal: ${money(s.total)}${s.rate ? ` (${s.rate * 100}% offer included)` : ''}`;
     document.getElementById('payment-summary').textContent = summary;
     document.getElementById('payment-total').textContent = money(s.total);
     const message = `ARCKO December Creative Week 2026\n${summary}\nI have paid and will attach my slip. Please verify payment and confirm my booking.\nChild age(s): `;
