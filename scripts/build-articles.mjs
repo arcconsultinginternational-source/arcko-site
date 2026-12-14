@@ -62,6 +62,13 @@ function markdown(source) {
       closeList();
       continue;
     }
+    const photo = line.match(/^!\[([^\]]+)\]\(\/(assets\/images\/[a-zA-Z0-9_/-]+\.webp)\)$/);
+    if (photo) {
+      flush();
+      closeList();
+      html.push(`<figure class="news-photo"><img src="/${escape(photo[2])}" loading="lazy" decoding="async" alt="${escape(photo[1])}"></figure>`);
+      continue;
+    }
     const heading = line.match(/^(#{2,3})\s+(.+)$/);
     if (heading) {
       flush();
@@ -142,32 +149,32 @@ articles.sort(
   (a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug),
 );
 function page({ title, description, path, content, schema, image }) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} | Arcko</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${base}${path}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base}${path}"><meta property="og:type" content="${schema["@type"] === "BlogPosting" ? "article" : "website"}"><meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">${image ? `<meta property="og:image" content="${base}/${escape(image)}"><meta name="twitter:image" content="${base}/${escape(image)}">` : ""}<link rel="stylesheet" href="/styles.css"><script type="application/ld+json">${json(schema)}</script></head><body><a class="skip" href="#article-main">Skip to content</a><header class="header article-header">${brand}<nav aria-label="Main navigation"><a href="/">Home</a><a href="/articles/" aria-current="${path === "/articles/" ? "page" : "false"}">Articles</a><a class="button small" href="https://lin.ee/Sv8YgSv">Let’s talk ↗</a></nav></header><main id="article-main" class="article-main">${content}</main><footer class="article-footer"><p>Arcko Creative & Design Academy · Sathorn, Bangkok</p><a href="/">Explore the academy ↗</a></footer></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} | Arcko</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${base}${path}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base}${path}"><meta property="og:type" content="${schema["@type"] === "NewsArticle" ? "article" : "website"}"><meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">${image ? `<meta property="og:image" content="${base}/${escape(image)}"><meta name="twitter:image" content="${base}/${escape(image)}">` : ""}<link rel="stylesheet" href="/styles.css"><style>.news-photo{margin:1.5rem 0 2rem}.news-photo img,.article-main .article-cover,.news-thumb{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 72%;border-radius:18px}.news-thumb{margin-bottom:1rem}.article-body{line-height:1.7}</style><script type="application/ld+json">${json(schema)}</script></head><body><a class="skip" href="#article-main">Skip to content</a><header class="header article-header">${brand.replace("Creative and Design Academy", "Creative and Design Studio")}<nav aria-label="Main navigation"><a href="/">Home</a><a href="/articles/" aria-current="${path === "/articles/" ? "page" : "false"}">News</a><a class="button small" href="https://lin.ee/Sv8YgSv">Let’s talk ↗</a></nav></header><main id="article-main" class="article-main">${content}</main><footer class="article-footer"><p>Arcko Creative & Design Studio · Ploenchit, Bangkok</p><a href="/">Explore the studio ↗</a></footer></body></html>`;
 }
 await mkdir(resolve(out, "articles"), { recursive: true });
 for (const a of articles) {
   const path = `/articles/${a.slug}/`;
   const schema = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    "@type": "NewsArticle",
     headline: a.title,
     description: a.description,
     datePublished: a.date + "T09:00:00+07:00",
     dateModified: (a.updated || a.date) + "T09:00:00+07:00",
     author: {
       "@type": "Organization",
-      name: "Arcko Creative & Design Academy",
+      name: "Arcko Creative & Design Studio",
       url: base + "/",
     },
     publisher: {
       "@type": "Organization",
-      name: "Arcko Creative & Design Academy",
+      name: "Arcko Creative & Design Studio",
       url: base + "/",
     },
     mainEntityOfPage: base + path,
     ...(a.image ? { image: base + "/" + a.image } : {}),
   };
-  const content = `<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/articles/">Articles</a></nav><article><header><p class="eyebrow">ARCKO JOURNAL</p><h1>${escape(a.title)}</h1><p class="article-lead">${escape(a.description)}</p><p class="article-meta">By Arcko Creative & Design Academy · <time datetime="${a.date}">${a.date}</time>${a.updated ? ` · Updated <time datetime="${a.updated}">${a.updated}</time>` : ""}</p></header>${a.image ? `<img class="article-cover" src="/${escape(a.image)}" alt="${escape(a.imageAlt)}">` : ""}<div class="article-body">${a.body}</div></article><aside class="article-cta"><h2>Curious about learning with Arcko?</h2><p>Explore 3D Printing, Tech Toy Design and Digital Arts in Sathorn.</p><a class="button" href="https://lin.ee/Sv8YgSv">Chat with us on LINE ↗</a></aside><a class="text-link" href="/articles/">← All articles</a>`;
+  const content = `<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/articles/">News</a></nav><article><header><p class="eyebrow">STUDIO NEWS</p><h1>${escape(a.title)}</h1><p class="article-lead">${escape(a.description)}</p><p class="article-meta">By Arcko Creative & Design Studio · <time datetime="${a.date}">${a.date}</time>${a.updated ? ` · Updated <time datetime="${a.updated}">${a.updated}</time>` : ""}</p></header>${a.image ? `<img class="article-cover" src="/${escape(a.image)}" alt="${escape(a.imageAlt)}">` : ""}<div class="article-body">${a.body}</div></article><aside class="article-cta"><h2>Curious about learning with Arcko?</h2><p>Explore 3D Printing, Tech Toy Design and Digital Arts in Ploenchit.</p><a class="button" href="https://lin.ee/Sv8YgSv">Chat with us on LINE ↗</a></aside><a class="text-link" href="/articles/">← Studio news</a>`;
   await mkdir(resolve(out, "articles", a.slug), { recursive: true });
   await writeFile(
     resolve(out, "articles", a.slug, "index.html"),
@@ -184,21 +191,21 @@ for (const a of articles) {
 const cards = articles
   .map(
     (a) =>
-      `<article class="article-card"><p class="eyebrow"><time datetime="${a.date}">${a.date}</time></p><h2><a href="/articles/${a.slug}/">${escape(a.title)}</a></h2><p>${escape(a.description)}</p><a class="text-link" href="/articles/${a.slug}/">Read article ↗</a></article>`,
+      `<article class="article-card">${a.image ? `<img class="news-thumb" src="/${escape(a.image)}" alt="${escape(a.imageAlt)}">` : ""}<p class="eyebrow"><time datetime="${a.date}">${a.date}</time></p><h2><a href="/articles/${a.slug}/">${escape(a.title)}</a></h2><p>${escape(a.description)}</p><a class="text-link" href="/articles/${a.slug}/">Read the story ↗</a></article>`,
   )
   .join("");
 await writeFile(
   resolve(out, "articles/index.html"),
   page({
-    title: "Articles for curious families",
+    title: "Studio news from Ploenchit, Bangkok",
     description:
-      "Explore creative learning, design thinking and ideas for families from Arcko Creative & Design Academy in Sathorn, Bangkok.",
+      "Explore creative learning, design thinking and ideas for families from Arcko Creative & Design Studio in Ploenchit, Bangkok.",
     path: "/articles/",
-    content: `<p class="eyebrow">THE ARCKO JOURNAL</p><h1>Little questions.<br>Big discoveries.</h1><p class="article-lead">Ideas and perspectives on creativity, design and learning.</p>${cards ? `<div class="article-grid">${cards}</div>` : '<div class="article-empty"><h2>Our journal is taking shape.</h2><p>New articles are on the way. In the meantime, discover how children learn and create at Arcko.</p><a class="button" href="/#programmes">Explore our programmes ↗</a></div>'}`,
+    content: `<p class="eyebrow">ARCKO · PLOENCHIT</p><h1>News from the studio</h1><p class="article-lead">Open houses, workshop stories and a look at what children are making in Ploenchit.</p>${cards ? `<div class="article-grid">${cards}</div>` : '<div class="article-empty"><h2>Our journal is taking shape.</h2><p>New articles are on the way. In the meantime, discover how children learn and create at Arcko.</p><a class="button" href="/#programmes">Explore our programmes ↗</a></div>'}`,
     schema: {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: "Arcko Articles",
+      name: "Arcko Studio News",
       url: base + "/articles/",
     },
   }),
