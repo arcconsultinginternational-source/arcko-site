@@ -36,7 +36,9 @@ function inline(text) {
   return escape(text)
     .replace(
       /\[([^\]]+)\]\((https:\/\/[^\s)]+|\/(?!\/)[^\s)]*)\)/g,
-      '<a href="$2">$1</a>',
+      (_match, label, href) => href.startsWith("/assets/images/") && href.endsWith("-activity-card.webp")
+        ? `<a class="button activity-download" href="${href}" download>${label}</a>`
+        : `<a href="${href}">${label}</a>`,
     )
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
 }
@@ -148,15 +150,15 @@ for (const file of await readdir(resolve(root, "content/articles"))) {
 articles.sort(
   (a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug),
 );
-function page({ title, description, path, content, schema, image }) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} | Arcko</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${base}${path}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base}${path}"><meta property="og:type" content="${schema["@type"] === "NewsArticle" ? "article" : "website"}"><meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">${image ? `<meta property="og:image" content="${base}/${escape(image)}"><meta name="twitter:image" content="${base}/${escape(image)}">` : ""}<link rel="stylesheet" href="/styles.css"><style>.news-photo{margin:1.5rem 0 2rem}.news-photo img,.article-main .article-cover,.news-thumb{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 72%;border-radius:18px}.news-thumb{margin-bottom:1rem}.article-body{line-height:1.7}</style><script type="application/ld+json">${json(schema)}</script></head><body><a class="skip" href="#article-main">Skip to content</a><header class="header article-header">${brand.replace("Creative and Design Academy", "Creative and Design Studio")}<nav aria-label="Main navigation"><a href="/">Home</a><a href="/articles/" aria-current="${path === "/articles/" ? "page" : "false"}">News</a><a class="button small" href="https://lin.ee/Sv8YgSv">Let’s talk ↗</a></nav></header><main id="article-main" class="article-main">${content}</main><footer class="article-footer"><p>Arcko Creative & Design Studio · Ploenchit, Bangkok</p><a href="/">Explore the studio ↗</a></footer></body></html>`;
+function page({ title, seoTitle, description, path, content, schema, image, imageAlt }) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(seoTitle || title)} | Arcko</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${base}${path}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base}${path}"><meta property="og:type" content="${["NewsArticle", "BlogPosting", "Article"].includes(schema["@type"]) ? "article" : "website"}"><meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">${image ? `<meta property="og:image" content="${base}/${escape(image)}"><meta name="twitter:image" content="${base}/${escape(image)}">${imageAlt ? `<meta property="og:image:alt" content="${escape(imageAlt)}"><meta name="twitter:image:alt" content="${escape(imageAlt)}">` : ""}` : ""}<link rel="stylesheet" href="/styles.css"><style>.news-photo{margin:1.5rem 0 2rem}.news-photo img,.article-main .article-cover,.news-thumb{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 72%;border-radius:18px}.news-thumb{margin-bottom:1rem}.article-body{line-height:1.7}.news-photo img[src$="-activity-card.webp"],.article-main .article-cover[src$="empathy-game-new-player.webp"]{aspect-ratio:auto;max-height:none;object-fit:contain}.activity-download{max-width:100%;white-space:normal;text-align:center}</style><script type="application/ld+json">${json(schema)}</script></head><body><a class="skip" href="#article-main">Skip to content</a><header class="header article-header">${brand.replace("Creative and Design Academy", "Creative and Design Studio")}<nav aria-label="Main navigation"><a href="/">Home</a><a href="/articles/" aria-current="${path === "/articles/" ? "page" : "false"}">News</a><a class="button small" href="https://lin.ee/Sv8YgSv">Let’s talk ↗</a></nav></header><main id="article-main" class="article-main">${content}</main><footer class="article-footer"><p>Arcko Creative & Design Studio · Ploenchit, Bangkok</p><a href="/">Explore the studio ↗</a></footer></body></html>`;
 }
 await mkdir(resolve(out, "articles"), { recursive: true });
 for (const a of articles) {
   const path = `/articles/${a.slug}/`;
   const schema = {
     "@context": "https://schema.org",
-    "@type": "NewsArticle",
+    "@type": a.schema === "BlogPosting" ? "BlogPosting" : "NewsArticle",
     headline: a.title,
     description: a.description,
     datePublished: a.date + "T09:00:00+07:00",
@@ -174,24 +176,26 @@ for (const a of articles) {
     mainEntityOfPage: base + path,
     ...(a.image ? { image: base + "/" + a.image } : {}),
   };
-  const content = `<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/articles/">News</a></nav><article><header><p class="eyebrow">STUDIO NEWS</p><h1>${escape(a.title)}</h1><p class="article-lead">${escape(a.description)}</p><p class="article-meta">By Arcko Creative & Design Studio · <time datetime="${a.date}">${a.date}</time>${a.updated ? ` · Updated <time datetime="${a.updated}">${a.updated}</time>` : ""}</p></header>${a.image ? `<img class="article-cover" src="/${escape(a.image)}" alt="${escape(a.imageAlt)}">` : ""}<div class="article-body">${a.body}</div></article><aside class="article-cta"><h2>Curious about learning with Arcko?</h2><p>Explore 3D Printing, Tech Toy Design and Digital Arts in Ploenchit.</p><a class="button" href="https://lin.ee/Sv8YgSv">Chat with us on LINE ↗</a></aside><a class="text-link" href="/articles/">← Studio news</a>`;
+  const content = `<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/articles/">News</a></nav><article><header><p class="eyebrow">${escape(a.category || "STUDIO NEWS")}</p><h1>${escape(a.title)}</h1><p class="article-lead">${escape(a.description)}</p><p class="article-meta">By Arcko Creative & Design Studio · <time datetime="${a.date}">${a.date}</time>${a.updated ? ` · Updated <time datetime="${a.updated}">${a.updated}</time>` : ""}</p></header>${a.image ? `<img class="article-cover" src="/${escape(a.image)}" alt="${escape(a.imageAlt)}">` : ""}<div class="article-body">${a.body}</div></article><aside class="article-cta"><h2>Curious about learning with Arcko?</h2><p>Explore 3D Printing, Tech Toy Design and Digital Arts in Ploenchit.</p><a class="button" href="https://lin.ee/Sv8YgSv">Chat with us on LINE ↗</a></aside><a class="text-link" href="/articles/">← Studio news</a>`;
   await mkdir(resolve(out, "articles", a.slug), { recursive: true });
   await writeFile(
     resolve(out, "articles", a.slug, "index.html"),
     page({
       title: a.title,
+      seoTitle: a.seoTitle,
       description: a.description,
       path,
       content,
       schema,
       image: a.image,
+      imageAlt: a.imageAlt,
     }),
   );
 }
 const cards = articles
   .map(
     (a) =>
-      `<article class="article-card">${a.image ? `<img class="news-thumb" src="/${escape(a.image)}" alt="${escape(a.imageAlt)}">` : ""}<p class="eyebrow"><time datetime="${a.date}">${a.date}</time></p><h2><a href="/articles/${a.slug}/">${escape(a.title)}</a></h2><p>${escape(a.description)}</p><a class="text-link" href="/articles/${a.slug}/">Read the story ↗</a></article>`,
+      `<article class="article-card">${a.image ? `<img class="news-thumb" src="/${escape(a.image)}" alt="${escape(a.imageAlt)}">` : ""}<p class="eyebrow">${a.category ? escape(a.category) + " · " : ""}<time datetime="${a.date}">${a.date}</time></p><h2><a href="/articles/${a.slug}/">${escape(a.title)}</a></h2><p>${escape(a.description)}</p><a class="text-link" href="/articles/${a.slug}/">Read the story ↗</a></article>`,
   )
   .join("");
 await writeFile(
